@@ -16,9 +16,12 @@ fi
 
 read -r -a packages <<< "${INPUT_PACKAGES}"
 if [ -n "${INPUT_DEPENDS}" ]; then
-  while IFS= read -r p; do
-    packages+=( "${p}" )
-  done < <( cut -d' ' -f2 "${INPUT_DEPENDS}" | uniq )
+  dependencies=$(cut -d' ' -f2 -- "${INPUT_DEPENDS}" | uniq)
+  if [ -n "${dependencies}" ]; then
+    while IFS= read -r p; do
+      packages+=( "${p}" )
+    done <<< "${dependencies}"
+  fi
 fi
 
 if [ ! "${#packages[@]}" -eq 0 ]; then

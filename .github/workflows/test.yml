@@ -16,6 +16,7 @@ jobs:
     runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7
+      - run: make test-missing-depends
       - uses: ./
         with:
           cmd: latexmk
